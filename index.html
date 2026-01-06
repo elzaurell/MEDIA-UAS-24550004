@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BISINDO - Belajar Bahasa Isyarat Interaktif</title>
+	<style>
+        /* MASUKKAN SEMUA KODE CSS KAMU DI SINI */
+        /* Mulai dari :root { sampai paling bawah */
+		:root {
+    --primary: #4A90E2; /* Biru */
+    --secondary: #50E3C2; /* Hijau Mint */
+    --accent: #FFC107; /* Kuning (untuk terkunci/peringatan) */
+    --dark: #2C3E50; /* Abu tua */
+    --light: #F4F7F6; /* Putih keabu-abuan */
+    --text-color: #333;
+    --border-radius: 10px;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: var(--light);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* Global Button Styles */
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin-top: 15px;
+}
+
+.btn-primary:hover {
+    background: #3a7bd5; /* Slightly darker primary */
+    transform: translateY(-2px);
+}
+
+/* Navbar */
+nav {
+    background: var(--dark);
+    color: white;
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav h2 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.nav-links button {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    border-radius: 50px;
+    margin-left: 15px;
+    font-size: 0.95rem;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.nav-links button:hover {
+    background: white;
+    color: var(--dark);
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 5rem 1rem;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+/* Levels Grid */
+#levels-container {
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+#levels-container h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--dark);
+}
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.level-card {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 5px solid var(--secondary); /* Default border */
+    position: relative;
+}
+
+.level-card:hover:not(.locked) {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.level-card.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+    border-bottom: 5px solid var(--accent);
+}
+
+.level-card.completed {
+    border-bottom: 5px solid var(--primary);
+}
+
+.level-card h3 {
+    font-size: 1.8rem;
+    margin-top: 0.5rem;
+    color: var(--dark);
+}
+
+.level-card p {
+    color: #666;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.level-card .icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+.level-card.locked .icon {
+    color: var(--accent);
+}
+
+.level-card .btn-level {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.level-card .btn-level:hover:not(:disabled) {
+    background: #3a7bd5;
+}
+
+.level-card .btn-level:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Help Section */
+#help-section {
+    background: var(--dark);
+    color: white;
+    padding: 4rem 5%;
+    text-align: center;
+}
+
+#help-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+}
+
+.faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.faq-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    margin-bottom: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.faq-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.faq-item h3 {
+    padding: 1rem 1.5rem;
+    margin: 0;
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-item h3 .arrow {
+    transition: transform 0.3s ease;
+}
+
+.faq-item h3.active .arrow {
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    padding: 0 1.5rem 1rem 1.5rem;
+    font-size: 1rem;
+    color: #eee;
+    display: none; /* Hidden by default */
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: white;
+    margin: auto;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content.large-modal {
+    max-width: 900px; /* For level detail */
+}
+
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.modal-content h3 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--dark);
+    font-size: 1.8rem;
+}
+
+.modal-content input[type="email"],
+.modal-content input[type="password"],
+.modal-content input[type="text"] {
+    width: calc(100% - 20px);
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.modal-content button.btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+}
+
+.modal-content p {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.modal-content p a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.modal-content p a:hover {
+    text-decoration: underline;
+}
+
+/* Level Detail Modal Specifics */
+.level-content-area {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+@media (min-width: 768px) {
+    .level-content-area {
+        flex-direction: row;
+    }
+}
+
+.video-container {
+    flex: 2;
+    background: #000;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+}
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.video-desc {
+    text-align: center;
+    font-style: italic;
+    color: #666;
+    margin-top: 10px;
+}
+
+.text-description {
+    flex: 1;
+    text-align: left;
+}
+
+.text-description h4 {
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-top: 0;
+}
+
+/* Quiz Modal Specifics */
+.quiz-options {
+    margin-top: 20px;
+}
+
+.quiz-option {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--primary);
+    background: #e7f0fa;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quiz-option:hover {
+    background: #d4e3f4;
+}
+
+.quiz-option.selected {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+#quizResult {
+    margin-top: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.2rem; }
+    .hero p { font-size: 1rem; }
+    nav { padding: 1rem; }
+    .nav-links button { margin-left: 8px; padding: 0.5rem 1rem; }
+    #levels-container, #help-section { padding: 3rem 1rem; }
+    #levels-container h2, #help-section h2 { font-size: 2rem; }
+    .level-card { padding: 2rem 1rem; }
+    .modal-content.large-modal { max-width: 95%; margin: 1rem; }
+}
+
+/* Style tambahan untuk tombol logout */
+.nav-links span {
+    font-size: 0.9rem;
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.nav-links button[onclick="logoutUser()"]:hover {
+    background: #c0392b !important;
+    color: white !important;
+}
+    </style>
+ </head>
+<body>
+
+    <nav>
+        <h2>BISINDO 👋</h2>
+        <div class="nav-links">
+            <button id="loginBtn" onclick="toggleModal('loginModal')">Masuk / Daftar</button>
+            <button onclick="scrollToSection('levels-container')">Level</button>
+            <button onclick="scrollToSection('help-section')">Bantuan</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Mulai Belajar Bahasa Isyarat (BISINDO)</h1>
+        <p>Lihat, Latih, dan Kuasai bahasa isyarat dengan mudah.</p>
+        <button class="btn-primary" onclick="scrollToSection('levels-container')">Mulai Belajar Sekarang!</button>
+    </section>
+
+    <section id="levels-container" class="levels-container">
+        <h2>Pilih Level Belajarmu</h2>
+        </section>
+
+    <section id="help-section" class="help-section">
+        <h2>Pusat Bantuan & FAQ</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3 onclick="toggleFaq(this)">Bagaimana cara memulai belajar? <span class="arrow">▼</span></h3>
+                <p class="faq-answer">Cukup pilih "Mulai Belajar" pada Level 1. Jika sudah login, progres Anda akan tersimpan.</p>
+            </div>
+            <div class="faq-item">
+                <h3 onclick="toggleFaq(this)">Apakah saya perlu mendaftar untuk belajar? <span class="arrow">▼</span></h3>
+                <p class="faq-answer">Tidak wajib, tetapi mendaftar memungkinkan kami menyimpan progres dan level yang sudah Anda selesaikan.</p>
+            </div>
+            <div class="faq-item">
+                <h3 onclick="toggleFaq(this)">Apakah ada fitur pengenalan gerakan tangan? <span class="arrow">▼</span></h3>
+                <p class="faq-answer">Fitur ini sedang dalam pengembangan! Nantikan pembaruan untuk pengalaman belajar yang lebih imersif.</p>
+            </div>
+            <div class="faq-item">
+                <h3 onclick="toggleFaq(this)">Bahasa isyarat apa yang diajarkan di sini? <span class="arrow">▼</span></h3>
+                <p class="faq-answer">Saat ini kami fokus pada Bahasa Isyarat Indonesia (BISINDO).</p>
+            </div>
+        </div>
+        <p>Tidak menemukan jawaban? Hubungi kami di: <a href="mailto:aurelly.azzahra28@gmail.com">aurelly.azzahra28@gmail.com</a></p>
+    </section>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="toggleModal('loginModal', false)">&times;</span>
+            <h3 id="modalTitle">Masuk ke Akun</h3>
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Email" required><br>
+                <input type="password" id="password" placeholder="Password" required><br>
+                <button type="submit" class="btn-primary">Login</button>
+                <p>Belum punya akun? <a href="#" onclick="showRegisterForm()">Daftar di sini</a></p>
+            </form>
+            <form id="registerForm" style="display: none;">
+                <input type="text" id="regUsername" placeholder="Nama Pengguna" required><br>
+                <input type="email" id="regEmail" placeholder="Email" required><br>
+                <input type="password" id="regPassword" placeholder="Password" required><br>
+                <button type="submit" class="btn-primary">Daftar</button>
+                <p>Sudah punya akun? <a href="#" onclick="showLoginForm()">Masuk di sini</a></p>
+            </form>
+        </div>
+    </div>
+
+    <div id="levelDetailModal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close-button" onclick="toggleModal('levelDetailModal', false)">&times;</span>
+            <h3 id="levelDetailTitle"></h3>
+            <div class="level-content-area">
+                <div class="video-container">
+                    <video id="levelVideo" controls autoplay loop muted>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Maaf, browser Anda tidak mendukung tag video.
+                    </video>
+                    <p class="video-desc">Tonton dan ikuti gerakan isyaratnya!</p>
+                </div>
+                <div class="text-description">
+                    <h4>Materi Pembelajaran:</h4>
+                    <p id="levelDetailText"></p>
+                    <button class="btn-primary" onclick="startQuiz()">Mulai Kuis!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="toggleModal('quizModal', false)">&times;</span>
+            <h3>Kuis Level <span id="quizLevelNumber"></span></h3>
+            <p id="quizQuestion"></p>
+            <div id="quizOptions" class="quiz-options">
+                </div>
+            <button class="btn-primary" onclick="submitQuiz()">Jawab</button>
+            <p id="quizResult"></p>
+        </div>
+    </div>
+	
+	<script>
+        // MASUKKAN SEMUA KODE JAVASCRIPT KAMU DI SINI
+        // Mulai dari const appData = { sampai paling akhir
+		// --- Data Aplikasi ---
+const appData = {
+    currentUser: null, // Akan menyimpan { username, email, completedLevels }
+    levels: [
+        { id: 1, title: "Abjad & Angka", icon: "🅰️🔢", description: "Pelajari isyarat tangan untuk Abjad A-Z dan Angka 1-10. Fondasi penting untuk memulai komunikasi.", video: "https://github.com/elzaurell/video.git", quiz: {
+            question: "Isyarat pada video tadi untuk huruf apa?",
+            image: "abjad.JPEG", // Ganti dengan gambar isyarat A
+            options: ["A", "B", "C", "D"],
+            answer: "A"
+        }},
+        { id: 2, title: "Sapaan Dasar", icon: "👋😊", description: "Kuasai isyarat sapaan seperti Halo, Terimakasih, Maaf, dan Sampai Jumpa. Penting untuk interaksi sehari-hari.", video: "https://github.com/elzaurell/lv2.git", quiz: {
+            question: "Gerakan pada video tadi apakah berarti 'Terimakasih'?",
+            image: "https://i.imgur.com/example_thanks.png", // Ganti dengan gambar isyarat Terimakasih
+            options: ["Ya", "Tidak"],
+            answer: "Tidak"
+        }},
+        { id: 3, title: "Perkenalan Diri", icon: "👤🗣️", description: "Belajar memperkenalkan diri: Nama saya..., Saya tinggal di..., Umur saya... dan lainnya.", video: "https://github.com/elzaurell/lv3.git", quiz: {
+            question: "Untuk menyatakan 'Nama saya...' Anda menunjuk ke diri sendiri dan melakukan isyarat 'nama'.",
+            image: "https://i.imgur.com/example_intro.png", // Ganti dengan gambar isyarat Intro
+            options: ["Benar", "Salah"],
+            answer: "Benar"
+        }},
+        { id: 4, title: "Keluarga & Lingkungan", icon: "🏡👨‍👩‍👧‍👦", description: "Mempelajari isyarat untuk anggota keluarga, rumah, sekolah, dan beberapa tempat umum lainnya.", video: "https://github.com/elzaurell/lv4.git", quiz: {
+            question: "Isyarat pada video tersebut menunjukkan 'Ayah'.",
+            image: "https://i.imgur.com/example_father.png", // Ganti dengan gambar isyarat Ayah
+            options: ["Benar", "Salah"],
+            answer: "Benar"
+        }},
+        { id: 5, title: "Ujian Akhir", icon: "🎓✨", description: "Uji semua kemampuan Anda dengan serangkaian kuis interaktif dari semua materi yang telah dipelajari.", video: "https://github.com/elzaurell/lv5.git", quiz: {
+            question: "Bahasa isyarat pada video tersebut berarti?.",
+            image: "https://i.imgur.com/example_nice_to_meet.png", // Ganti dengan gambar isyarat "Senang bertemu denganmu"
+            options: ["Opsi 1 (Halo nama saya...)", "Opsi 2 (Senang bertemu selamat belajar, terimakasih)", "Opsi 3 (Saya tinggal di ibukota)", "Opsi 4 (Ayo belajar bahasa isyarat)"], // Ganti dengan deskripsi isyarat
+            answer: "Opsi 2 (Senang bertemu selamat belajar, terimakasih)"
+        }}
+    ]
+};
+
+// --- DOM Elements ---
+const loginBtn = document.getElementById('loginBtn');
+const loginModal = document.getElementById('loginModal');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const modalTitle = document.getElementById('modalTitle');
+const levelsContainer = document.getElementById('levels-container');
+const levelDetailModal = document.getElementById('levelDetailModal');
+const levelDetailTitle = document.getElementById('levelDetailTitle');
+const levelDetailText = document.getElementById('levelDetailText');
+const levelVideo = document.getElementById('levelVideo');
+const quizModal = document.getElementById('quizModal');
+const quizLevelNumber = document.getElementById('quizLevelNumber');
+const quizQuestion = document.getElementById('quizQuestion');
+const quizOptions = document.getElementById('quizOptions');
+const quizResult = document.getElementById('quizResult');
+
+let currentQuizLevel = null;
+let selectedQuizOption = null;
+
+// Fungsi untuk membuka dan menutup modal
+function toggleModal(modalId, show = true) {
+    const modal = document.getElementById(modalId);
+    if (modal) {
+        if (show) {
+            modal.style.display = 'flex'; // Menampilkan modal
+            document.body.style.overflow = 'hidden'; // Kunci scroll layar belakang
+        } else {
+            modal.style.display = 'none'; // Menyembunyikan modal
+            document.body.style.overflow = ''; // Aktifkan scroll kembali
+        }
+    }
+}
+
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+function showLoginForm() {
+    registerForm.style.display = 'none';
+    loginForm.style.display = 'block';
+    modalTitle.textContent = "Masuk ke Akun";
+}
+
+function showRegisterForm() {
+    loginForm.style.display = 'none';
+    registerForm.style.display = 'block';
+    modalTitle.textContent = "Daftar Akun Baru";
+}
+
+function updateLoginButton() {
+    if (appData.currentUser && appData.currentUser.isLoggedIn) {
+        loginBtn.textContent = `Hai, ${appData.currentUser.username}!`;
+        loginBtn.onclick = () => alert('Anda sudah masuk! Logout fitur belum diimplementasikan.'); // Placeholder
+    } else {
+        loginBtn.textContent = 'Masuk / Daftar';
+        loginBtn.onclick = () => toggleModal('loginModal');
+    }
+}
+
+function saveUserData() {
+    localStorage.setItem('signLearnUserData', JSON.stringify(appData.currentUser));
+}
+
+function loadUserData() {
+    const savedData = localStorage.getItem('signLearnUserData');
+    if (savedData) {
+        appData.currentUser = JSON.parse(savedData);
+    } else {
+        // Default user data if no one is logged in
+        appData.currentUser = {
+            username: "Tamu",
+            email: "",
+            isLoggedIn: false,
+            completedLevels: 0 // Tidak ada level yang selesai secara default
+        };
+    }
+}
+
+// --- Render Levels ---
+function renderLevels() {
+    const grid = document.createElement('div');
+    grid.className = 'levels-grid';
+
+    appData.levels.forEach(level => {
+        const levelCard = document.createElement('div');
+        levelCard.className = 'level-card';
+        
+        const isLocked = level.id > (appData.currentUser ? appData.currentUser.completedLevels + 1 : 1);
+        const isCompleted = level.id <= (appData.currentUser ? appData.currentUser.completedLevels : 0);
+
+        if (isLocked) {
+            levelCard.classList.add('locked');
+        } else if (isCompleted) {
+            levelCard.classList.add('completed');
+        }
+
+        levelCard.innerHTML = `
+            <div class="icon">${level.icon}</div>
+            <h3>Level ${level.id}</h3>
+            <p>${level.title}</p>
+            <button class="btn-level" ${isLocked ? 'disabled' : ''}>
+                ${isLocked ? 'Terkunci 🔒' : (isCompleted ? 'Lihat Kembali ✅' : 'Mulai Belajar ▶️')}
+            </button>
+        `;
+
+        const levelButton = levelCard.querySelector('.btn-level');
+        if (!isLocked) {
+            levelButton.onclick = () => openLevel(level.id);
+        }
+
+        grid.appendChild(levelCard);
+    });
+    
+    // Clear existing levels and append new grid
+    levelsContainer.innerHTML = '<h2>Pilih Level Belajarmu</h2>';
+    levelsContainer.appendChild(grid);
+}
+
+// --- Logic for opening a Level ---
+function openLevel(levelId) {
+    const level = appData.levels.find(l => l.id === levelId);
+    if (!level) return;
+
+    levelDetailTitle.textContent = `Level ${level.id}: ${level.title}`;
+    levelDetailText.innerHTML = `
+        <p><strong>Deskripsi:</strong> ${level.description}</p>
+        <p>Pelajari gerakan tangan dan ekspresi yang tepat. Ulangi video sampai Anda merasa percaya diri.</p>
+    `;
+    levelVideo.src = level.video; // Set video source
+    levelVideo.load(); // Load the new video
+    levelVideo.play(); // Play the video
+
+    toggleModal('levelDetailModal', true);
+    currentQuizLevel = level; // Store current level for quiz
+}
+
+// --- Start Quiz ---
+function startQuiz() {
+    if (!currentQuizLevel || !currentQuizLevel.quiz) {
+        alert("Kuis tidak tersedia untuk level ini.");
+        return;
+    }
+    
+    toggleModal('levelDetailModal', false); // Close level detail modal
+    toggleModal('quizModal', true); // Open quiz modal
+
+    quizLevelNumber.textContent = currentQuizLevel.id;
+    quizQuestion.textContent = currentQuizLevel.quiz.question;
+    quizOptions.innerHTML = ''; // Clear previous options
+    quizResult.textContent = '';
+    selectedQuizOption = null;
+
+    currentQuizLevel.quiz.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'quiz-option';
+        optionDiv.textContent = option;
+        optionDiv.onclick = () => selectQuizOption(optionDiv, option);
+        quizOptions.appendChild(optionDiv);
+    });
+}
+
+function selectQuizOption(element, option) {
+    // Deselect previous
+    if (selectedQuizOption) {
+        const prevSelected = quizOptions.querySelector('.quiz-option.selected');
+        if (prevSelected) prevSelected.classList.remove('selected');
+    }
+    // Select current
+    element.classList.add('selected');
+    selectedQuizOption = option;
+}
+
+function submitQuiz() {
+    if (!selectedQuizOption) {
+        quizResult.textContent = "Pilih jawaban terlebih dahulu!";
+        quizResult.style.color = 'red';
+        return;
+    }
+
+    if (selectedQuizOption === currentQuizLevel.quiz.answer) {
+        quizResult.textContent = "Jawaban Benar! Selamat, Level Selesai!";
+        quizResult.style.color = 'green';
+        
+        // Update user progress if logged in and not already completed
+        if (appData.currentUser.isLoggedIn && appData.currentUser.completedLevels < currentQuizLevel.id) {
+            appData.currentUser.completedLevels = currentQuizLevel.id;
+            saveUserData();
+            renderLevels(); // Re-render levels to show new progress
+        }
+
+        // Auto-close after a delay for better UX
+        setTimeout(() => {
+            toggleModal('quizModal', false);
+            // Optionally, show a "Next Level" prompt or redirect
+        }, 2000);
+
+    } else {
+        quizResult.textContent = "Jawaban Salah. Coba lagi!";
+        quizResult.style.color = 'red';
+    }
+}
+
+
+// --- Event Listeners ---
+loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    // Dummy login logic
+    if (email === "test@example.com" && password === "password") {
+        appData.currentUser = {
+            username: "Pengguna Test",
+            email: email,
+            isLoggedIn: true,
+            completedLevels: 0 // Start with 0 completed levels
+        };
+        saveUserData();
+        updateLoginButton();
+        renderLevels();
+        toggleModal('loginModal', false);
+        alert("Login berhasil! Selamat datang, Pengguna Test.");
+    } else {
+        alert("Email atau password salah.");
+    }
+});
+
+registerForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const username = document.getElementById('regUsername').value;
+    const email = document.getElementById('regEmail').value;
+    const password = document.getElementById('regPassword').value;
+
+    // Dummy registration logic - just "logs in" the user
+    appData.currentUser = {
+        username: username,
+        email: email,
+        isLoggedIn: true,
+        completedLevels: 0
+    };
+    saveUserData();
+    updateLoginButton();
+    renderLevels();
+    toggleModal('loginModal', false);
+    alert(`Pendaftaran berhasil! Selamat datang, ${username}.`);
+});
+
+// FAQ Toggle
+function toggleFaq(element) {
+    const answer = element.nextElementSibling;
+    element.classList.toggle('active');
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        answer.style.display = "block";
+    }
+}
+
+
+// --- Inisialisasi Aplikasi ---
+document.addEventListener('DOMContentLoaded', () => {
+    loadUserData();
+    updateLoginButton();
+    renderLevels();
+});
+
+// --- Fungsi Logout ---
+function logoutUser() {
+    // Tampilkan konfirmasi sederhana
+    const yakin = confirm("Apakah Anda yakin ingin keluar?");
+    
+    if (yakin) {
+        // 1. Reset data di variabel appData
+        appData.currentUser = {
+            username: "Tamu",
+            email: "",
+            isLoggedIn: false,
+            completedLevels: 0
+        };
+
+        // 2. Hapus data dari LocalStorage
+        localStorage.removeItem('signLearnUserData');
+
+        // 3. Update Tampilan
+        updateLoginButton();
+        renderLevels();
+
+        alert("Anda telah berhasil keluar.");
+    }
+}
+
+// --- Perbarui Fungsi updateLoginButton ---
+// Ganti fungsi updateLoginButton lama dengan yang ini
+function updateLoginButton() {
+    if (appData.currentUser && appData.currentUser.isLoggedIn) {
+        // Jika login, tampilkan nama dan tombol logout
+        loginBtn.innerHTML = `
+            <span>Hai, ${appData.currentUser.username}!</span>
+            <button onclick="logoutUser()" style="background: #e74c3c; border-color: #e74c3c; margin-left:10px;">Keluar</button>
+        `;
+        // Menghilangkan fungsi klik pada tombol utama (karena sudah ada tombol logout di dalamnya)
+        loginBtn.onclick = null; 
+    } else {
+        // Jika tidak login, tampilkan tombol Masuk kembali
+        loginBtn.innerHTML = 'Masuk / Daftar';
+        loginBtn.onclick = () => toggleModal('loginModal');
+    }
+}
+
+// Menutup modal secara otomatis jika pengguna mengklik area di luar kotak modal
+window.onclick = function(event) {
+    if (event.target.classList.contains('modal')) {
+        event.target.style.display = "none";
+        document.body.style.overflow = ''; // Kembalikan scroll
+    }
+}
+    </script>
+
+</body>
+</html>
+
+
